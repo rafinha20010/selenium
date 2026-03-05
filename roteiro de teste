@@ -2,10 +2,6 @@
 
 ## Como executar
 
-```bash
-npm install selenium-webdriver chromedriver
-node tests.js
-
 # Modo silencioso (sem janela do Chrome):
 HEADLESS=true node tests.js
 ```
