@@ -1,0 +1,247 @@
+# Roteiro de Testes — Passos do Script
+
+## Como executar
+
+```bash
+npm install selenium-webdriver chromedriver
+node tests.js
+
+# Modo silencioso (sem janela do Chrome):
+HEADLESS=true node tests.js
+```
+
+---
+
+## O que o script faz, passo a passo
+
+### 🟦 GRUPO 1 — Navegação
+
+**NAV-01**
+1. Abre o navegador e acessa `/tabs`
+2. Aguarda a URL conter `/tabs/dashboard`
+3. Verifica se a URL está correta
+
+**NAV-02**
+1. Acessa `/tabs/dashboard`
+2. Clica no botão da aba "Calendário"
+3. Verifica se a URL mudou para `/tabs/calendario`
+
+**NAV-03**
+1. Clica no botão da aba "Gráficos"
+2. Verifica se a URL mudou para `/tabs/graficos`
+3. Verifica se o header da página de Gráficos está visível
+
+**NAV-04**
+1. Estando em Gráficos, clica na aba "Registros"
+2. Verifica se a URL voltou para `/tabs/dashboard`
+
+**NAV-05**
+1. Na aba Registros, executa scroll até o fim da página
+2. Verifica se a tab bar ainda está visível
+
+---
+
+### 🟦 GRUPO 2 — Dashboard (Aba Registros)
+
+**DASH-01**
+1. Acessa `/tabs/dashboard`
+2. Aguarda o spinner sumir
+3. Lê o texto do elemento `.custom-header h1`
+4. Verifica se contém "Dados dos Sensores"
+
+**DASH-02**
+1. Lê o texto do elemento `.header-badge`
+2. Verifica se contém "online"
+
+**DASH-03**
+1. Localiza o card `.status-card`
+2. Conta os `ion-button` dentro dele
+3. Verifica se há pelo menos 2 botões
+
+**DASH-04**
+1. Encontra o botão com texto "Atualizar"
+2. Clica nele
+3. Aguarda o spinner sumir
+4. Verifica se o elemento `.ultima-atualizacao` está presente
+
+**DASH-05**
+1. Encontra o botão com texto "Pausar" ou "Iniciar"
+2. Salva o texto atual
+3. Clica no botão
+4. Verifica se o texto mudou
+5. Clica novamente para restaurar o estado original
+
+**DASH-06**
+1. Aguarda o elemento `.registro-destaque-container` aparecer
+2. Verifica se está visível
+3. Percorre os badges do container até encontrar o texto "atual"
+
+**DASH-07**
+1. Localiza o grid `.medicoes-grid` dentro do destaque
+2. Conta os `.medicao-item`; verifica se são exatamente 3
+3. Lê os textos e verifica se contêm "turbidez", "ph" e "nível"
+
+**DASH-08**
+1. Verifica se `.outros-registros-container` existe
+2. Lê o texto do badge de contagem
+3. Verifica se o badge contém um número
+
+**DASH-09**
+1. Localiza o primeiro `.registro-item`
+2. Faz scroll até ele e clica
+3. Aguarda 600ms
+4. Verifica se a classe "expandido" foi aplicada ao item
+
+**DASH-10**
+1. Garante que o item está expandido (clicando uma vez)
+2. Clica novamente no mesmo item
+3. Verifica se a classe "expandido" foi removida
+
+**DASH-11**
+1. Lê o texto de `.ultima-atualizacao`
+2. Verifica se não está vazio
+3. Verifica se o texto bate com o padrão `dd/mm/aaaa`
+
+**DASH-12**
+1. Verifica se `.registro-destaque-container` ou `.empty-state` estão presentes
+2. Garante que ao menos um dos dois existe no DOM
+
+---
+
+### 🟦 GRUPO 3 — Calendário
+
+**CAL-01**
+1. Navega para `/tabs/dashboard` e clica na aba Calendário
+2. Aguarda o componente `.fc` aparecer
+3. Lê o texto do header e verifica "Registros Diários"
+
+**CAL-02**
+1. Verifica se `.fc` está visível
+2. Verifica se `.fc-daygrid-body` (grade de dias) está presente
+
+**CAL-03**
+1. Lê o título atual do mês no calendário
+2. Clica no botão `.fc-prev-button`
+3. Verifica se o título do mês mudou
+
+**CAL-04**
+1. Lê o título atual
+2. Clica em `.fc-next-button`
+3. Verifica se o título avançou
+
+**CAL-05**
+1. Clica em `.fc-today-button`
+2. Verifica se a célula `.fc-day-today` está presente na grade
+
+**CAL-06**
+1. Clica na célula `.fc-day-today` (dia de hoje)
+2. Aguarda o spinner desaparecer
+3. Verifica se `.resultados-header` ou `.empty-state` apareceu
+
+**CAL-07**
+1. Verifica se `.resultados-header` existe
+2. Lê o texto do `h2` dentro dele
+3. Verifica se o texto tem mais de 5 caracteres (data formatada)
+
+**CAL-08**
+1. Clica em "next" 6 vezes para chegar num mês futuro
+2. Clica no primeiro dia disponível
+3. Aguarda o resultado
+4. Verifica se o texto do empty state contém "nenhum"
+5. Clica em "Hoje" para voltar ao mês atual
+
+**CAL-09**
+1. Verifica se o botão do empty state existe
+2. Faz scroll até ele e clica
+3. Verifica se `.resultados-header` sumiu da tela
+
+**CAL-10**
+1. Recarrega a aba Calendário (sem nenhuma seleção prévia)
+2. Verifica se `.empty-state.initial` está visível
+3. Verifica se o texto contém "selecione"
+
+**CAL-11**
+1. Aguarda 2s para a API carregar eventos
+2. Busca todos os elementos `.fc-event`
+3. Verifica se o primeiro evento tem cor de fundo não-transparente
+
+---
+
+### 🟦 GRUPO 4 — Gráficos
+
+**GRAF-01**
+1. Navega para Gráficos e aguarda 2,5s para o Chart.js renderizar
+2. Lê o texto do header e verifica "Gráficos"
+
+**GRAF-02**
+1. Conta os `.chart-card`; verifica se são 3
+2. Dentro de cada card, verifica se há exatamente 1 `canvas`
+
+**GRAF-03**
+1. Lê o título do primeiro card; verifica "turbidez"
+2. Verifica se o canvas está visível
+
+**GRAF-04**
+1. Lê o título do segundo card; verifica "ph"
+
+**GRAF-05**
+1. Lê o título do terceiro card; verifica "nível"
+
+**GRAF-06**
+1. Lê o valor atual do `ion-segment` via JavaScript
+2. Verifica se o valor é "24h"
+
+**GRAF-07**
+1. Clica no botão de segmento com valor "7d"
+2. Aguarda 1,5s para re-render
+3. Verifica se o segmento agora vale "7d"
+4. Verifica se ainda há 3 canvas na tela
+
+**GRAF-08**
+1. Clica no botão de segmento com valor "30d"
+2. Verifica se o segmento agora vale "30d"
+3. Verifica se ainda há 3 canvas
+
+**GRAF-09**
+1. Clica no botão "Atualizar" do card de filtros
+2. Aguarda 1,8s
+3. Verifica se os 3 canvas foram recriados
+
+**GRAF-10**
+1. Faz scroll até `.stats-section`
+2. Conta os `.stat-card`; verifica se são 3
+3. Lê os labels de cada card e verifica turbidez, ph e nível
+
+**GRAF-11**
+1. Lê o texto dos `.stat-value` nos 3 cards
+2. Verifica se contêm ao menos um dígito
+3. Verifica se algum contém as unidades NTU, pH ou cm
+
+---
+
+### 🟦 GRUPO 5 — API (requisições HTTP diretas)
+
+**API-01**
+1. Faz GET para `/api/leituras/gasparzinho`
+2. Verifica status HTTP 200
+3. Verifica se o corpo é um array JSON
+
+**API-02**
+1. Faz GET para `/api/historico-dia/gasparzinho?data=<hoje>`
+2. Verifica se o status é 200 ou 404 (ambos são respostas válidas)
+
+**API-03**
+1. Faz GET para `/api/leituras/gasparzinho`
+2. Pega o primeiro registro do array
+3. Verifica se possui pelo menos um de: `turbidez`, `ph`, `nivel_agua`
+4. Verifica se possui pelo menos um de: `timestamp`, `data`
+
+---
+
+## Relatório ao final
+
+O script exibe no terminal um resumo com:
+- ✅ / ❌ para cada caso de teste
+- Mensagem de erro nos que falharam
+- Total de testes, quantos passaram e quantos falharam
+- Taxa de sucesso em percentual
